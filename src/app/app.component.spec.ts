@@ -30,8 +30,10 @@ describe('AppComponent', () => {
     expect(compiled.querySelector('.eyebrow')).toBeNull();
     expect(compiled.querySelector('.welcome-cta')).toBeNull();
     expect(compiled.querySelector('form')).toBeTruthy();
-    expect(compiled.querySelector('[name="preferredVisitTime"]')?.getAttribute('type')).toBe('datetime-local');
+    expect(compiled.querySelector('[name="preferredVisitTime"]')?.getAttribute('type')).toBe('time');
+    expect(compiled.querySelector('[name="preferredVisitTime"]')?.hasAttribute('required')).toBeFalse();
     expect(compiled.querySelector('[name="locationMap"]')).toBeTruthy();
+    expect(compiled.querySelector('[name="locationMap"]')?.hasAttribute('required')).toBeFalse();
   });
 
   it('should show a thank-you page after signup', () => {

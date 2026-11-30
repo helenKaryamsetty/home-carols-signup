@@ -81,14 +81,14 @@
           </label>
 
           <label class="field">
-            <span>Preferred visit time <span class="required-mark">*</span></span>
-            <input name="preferredVisitTime" [(ngModel)]="preferredVisitTime" type="datetime-local" [min]="minimumDateTime" required>
+            <span>Preferred visit time <span class="optional-mark">OPTIONAL</span></span>
+            <input name="preferredVisitTime" [(ngModel)]="preferredVisitTime" type="time" step="900" (click)="openPreferredVisitTimePicker($event)" (keydown.enter)="openPreferredVisitTimePicker($event)" (keydown.space)="openPreferredVisitTimePicker($event)">
           </label>
         </div>
 
         <div class="field map-field">
-          <label class="field-label" for="locationMap">Location on Google Maps <span class="required-mark">*</span></label>
-          <input id="locationMap" name="locationMap" [(ngModel)]="locationMap" (ngModelChange)="refreshMapPreview()" type="text" placeholder="Paste a Google Maps link or place name" required>
+          <label class="field-label" for="locationMap">Location on Google Maps <span class="optional-mark">OPTIONAL</span></label>
+          <input id="locationMap" name="locationMap" [(ngModel)]="locationMap" (ngModelChange)="refreshMapPreview()" type="text" placeholder="Paste a Google Maps link or place name">
           <div class="map-actions">
             <button type="button" class="text-action" (click)="openGoogleMaps()">Open Google Maps <span aria-hidden="true">&#8599;</span></button>
             <button type="button" class="text-action" (click)="useMyLocation()">Use my location</button>

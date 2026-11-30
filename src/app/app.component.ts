@@ -18,7 +18,6 @@ export class AppComponent {
   preferredVisitTime = '';
   locationMap = '';
   landmark = '';
-  minimumDateTime = this.toLocalDateTime(new Date());
   mapPreviewUrl: SafeResourceUrl | null = null;
   status: 'idle' | 'success' | 'error' = 'idle';
   statusMessage = '';
@@ -108,8 +107,16 @@ export class AppComponent {
     this.statusMessage = message;
   }
 
-  private toLocalDateTime(date: Date): string {
-    const localDate = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
-    return localDate.toISOString().slice(0, 16);
+  openPreferredVisitTimePicker(event: Event): void {
+    const input = event.currentTarget as HTMLInputElement & { showPicker?: () => void };
+    input.focus();
+
+    if (typeof input.showPicker === 'function') {
+      try {
+        input.showPicker();
+      } catch {
+        // Some browsers do not allow showPicker(); the native input remains usable.
+      }
+    }
   }
 }
